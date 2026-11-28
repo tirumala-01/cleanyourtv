@@ -1121,6 +1121,7 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
         restartIdleClock();
         promptsPaused = false;
         if (grid.getAdapter() == null) grid.setAdapter(adapter);   // dropped by onTrimMemory
+        boolean resortRecent = adapter.recentOrderStale();
         switch (tileRefresh.onResume(packagesChangedSinceRebuild())) {
             case REBUILD:
                 tilesReady = false;
@@ -1129,9 +1130,13 @@ public class MainActivity extends Activity implements AppAdapter.TileListener {
             case REFOCUS:
                 // The same tiles: only the focus goes back, as after a rebuild, without replaying the entrance.
                 tilesReady = false;
-                reloadApps(true, false, false);
+                reloadApps(true, resortRecent, false);
                 break;
             default:
+                if (resortRecent) {
+                    tilesReady = false;
+                    reloadApps(true, true, false);
+                }
                 break;
         }
         if (openLiveTvAfterBoot()) return;

@@ -27,6 +27,11 @@
          the first grid apps, so the dock never shows a gap. false leaves them empty (#162); a theme can
          set "fill_dock": false. -->
     <bool name="fill_dock">true</bool>
+    <!-- true: the grid tiles below the dock are sorted by when Home last opened them, newest first; apps Home never
+         opened follow alphabetically. The dock keeps dock_apps' order, and a saved Reorder still comes first. Only
+         launches from Home count (not a remote's app button). With fill_dock and a short dock_apps, the slots it fills
+         take the most recent apps too. Off by default; a theme can set "grid_recent_first": true. -->
+    <bool name="grid_recent_first">false</bool>
 
     <!-- Apps never shown as tiles (e.g. the Live TV app, which the Inputs menu already covers). -->
     <string-array name="hidden_apps">

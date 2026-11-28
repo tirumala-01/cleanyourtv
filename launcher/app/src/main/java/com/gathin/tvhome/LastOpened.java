@@ -22,6 +22,11 @@ final class LastOpened {
         prefs(ctx).edit().putLong(pkg, System.currentTimeMillis()).apply();
     }
 
+    /** Newest first; an app Home never opened (0) goes after every opened one. */
+    static int newestFirst(long a, long b) {
+        return Long.compare(b, a);
+    }
+
     /** Milliseconds since the epoch, or 0 when Home never opened the app. */
     static long get(Context ctx, String pkg) {
         return pkg == null ? 0L : prefs(ctx).getLong(pkg, 0L);
